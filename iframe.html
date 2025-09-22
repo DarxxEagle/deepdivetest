@@ -1,0 +1,42 @@
+<link rel="stylesheet" href="https://pub-7f787e4f584a4e7cbca6f9a8859b43ef.r2.dev/TemplateData/style.css">
+<script src="https://pub-7f787e4f584a4e7cbca6f9a8859b43ef.r2.dev/Build/Webgl.framework.js" ></script>
+<script src="https://pub-7f787e4f584a4e7cbca6f9a8859b43ef.r2.dev/Build/Webgl.loader.js" ></script>
+<script type="text/javascript">
+const config = {
+dataUrl: "https://pub-7f787e4f584a4e7cbca6f9a8859b43ef.r2.dev/Build/Webgl.data",
+frameworkUrl: "https://pub-7f787e4f584a4e7cbca6f9a8859b43ef.r2.dev/Build/Webgl.framework.js",
+codeUrl: "https://pub-7f787e4f584a4e7cbca6f9a8859b43ef.r2.dev/Build/Webgl.wasm",
+streamingAssetsUrl: "https://pub-7f787e4f584a4e7cbca6f9a8859b43ef.r2.dev/StreamingAssets",
+companyName: "DefaultCompany",
+productName: "DeepDive",
+productVersion: "1",
+};
+var gameInstance;
+var canvas;
+window.addEventListener('load', function() 
+{
+canvas = document.querySelector("#unity-canvas"); //or getElementById('unity-canvas')
+gameInstance = createUnityInstance(canvas, config, (progress) => {
+console.log(progress);
+}).then((gameInstance) => {
+console.log("WAS LOADED");
+}).catch((message) => {
+alert(message);
+});
+});
+</script>
+<body style="min-height: 1080px">
+<div class="main" id="main">
+<div class="mainLeft"></div>
+<div class="mainRight"></div>
+<div class="webgl-content" id="webglcontent" style="min-height: 1080px">
+<div id="unity-container"  class="unity-desktop">
+<canvas id="unity-canvas"></canvas>
+</div>
+<div id="LogoBG" class="Logos LogoBG"></div>
+<div id="LogoA"  class="Logos LogoA"></div>
+<div id="LogoB"  class="Logos LogoB"></div>
+</div>
+<div id="Footer" class="Footer" onclick="gameInstance.SetFullscreen(1)"></div>
+</div>
+</body>
